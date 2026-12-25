@@ -1,0 +1,310 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TERMINOLOGY 360</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <div class="logo">TERMINOLOGY <span>360</span></div>
+
+    <nav>
+        <a href="#home" data-i18n="home">Главная</a>
+        <a href="#training" data-i18n="training">Тренажёр</a>
+        <a href="#dictionary" data-i18n="dictionary">Словарь</a>
+        <a href="#about" data-i18n="about">О проекте</a>
+    </nav>
+
+    <select id="languageSwitcher" aria-label="Выбор языка">
+        <option value="ru">🇷🇺 Русский</option>
+        <option value="kk">🇰🇿 Қазақша</option>
+        <option value="en">🇬🇧 English</option>
+    </select>
+</header>
+
+<main>
+
+    <!-- ГЛАВНАЯ -->
+    <section class="hero" id="home">
+        <p class="subtitle">GEOGRAPHY & TOURISM EDUCATION</p>
+
+        <h1 data-i18n="heroTitle">
+            Изучай мир.<br>Запоминай термины.
+        </h1>
+
+        <p class="description" data-i18n="heroDescription">
+            Интерактивная платформа для изучения
+            географии и туризма на трёх языках.
+        </p>
+
+        <a href="#training" class="start-button" data-i18n="start">
+            Начать обучение →
+        </a>
+    </section>
+
+
+    <!-- ВЫБОР РЕЖИМА -->
+    <section class="training" id="training">
+        <p class="subtitle">LEARNING MODES</p>
+
+        <h2 data-i18n="chooseMode">Выбери способ обучения</h2>
+
+        <div class="cards">
+
+            <a href="#flashcards" class="card flashcard-link">
+                <div class="card-icon">📚</div>
+                <h3 data-i18n="flashcards">Флеш-карточки</h3>
+                <p data-i18n="flashcardsDesc">
+                    Изучай термины и определения.
+                </p>
+            </a>
+
+            <a href="#visualQuiz" class="card flashcard-link">
+                <div class="card-icon">🌍</div>
+                <h3>Visual Quiz</h3>
+                <p data-i18n="visualDesc">
+                    Определяй географические объекты по фото.
+                </p>
+            </a>
+
+            <a href="#audioQuiz" class="card flashcard-link">
+                <div class="card-icon">🎧</div>
+                <h3>Audio Quiz</h3>
+                <p data-i18n="audioDesc">
+                    Угадывай термины на слух.
+                </p>
+            </a>
+
+            <a href="#trilingualMatch" class="card flashcard-link">
+                <div class="card-icon">🌐</div>
+                <h3>Trilingual Match</h3>
+                <p data-i18n="matchDesc">
+                    Соединяй термины на трёх языках.
+                </p>
+            </a>
+
+        </div>
+    </section>
+
+
+    <!-- 1. FLASHCARDS -->
+    <section class="flashcards-section" id="flashcards">
+
+        <p class="subtitle">FLASHCARDS</p>
+
+        <h2 data-i18n="flashTitle">Тренировка терминов</h2>
+
+        <p data-i18n="flashDescription">
+            Нажми на карточку, чтобы увидеть переводы.
+        </p>
+
+        <div class="flashcard-counter" id="flashCounter">
+            1 / 40
+        </div>
+
+        <div class="flashcard" id="flashcard" tabindex="0">
+            <div class="flashcard-content">
+                <h2 id="flashTerm">Горы</h2>
+                <p id="flashHint">Нажми, чтобы перевернуть</p>
+                <div id="flashAnswer" class="flash-answer"></div>
+            </div>
+        </div>
+
+        <div class="flashcard-controls">
+            <button id="previousCard" type="button" data-i18n="previous">
+                ← Назад
+            </button>
+
+            <button id="flipCard" type="button" data-i18n="flip">
+                Перевернуть
+            </button>
+
+            <button id="nextCard" type="button" data-i18n="next">
+                Далее →
+            </button>
+        </div>
+
+    </section>
+
+
+    <!-- 2. VISUAL QUIZ -->
+    <section class="quiz-section" id="visualQuiz">
+
+        <p class="subtitle">VISUAL QUIZ</p>
+
+        <h2>Угадай географический объект</h2>
+
+        <p>Посмотри на изображение и выбери правильный ответ.</p>
+
+        <div class="quiz-progress" id="visualProgress">
+            Вопрос 1
+        </div>
+
+        <div class="visual-image-wrap">
+            <img
+                id="visualImage"
+                src=""
+                alt="Географический объект"
+            >
+        </div>
+
+        <div class="quiz-options" id="visualOptions">
+        </div>
+
+        <p class="quiz-feedback" id="visualFeedback"></p>
+
+        <button
+            class="quiz-next"
+            id="visualNext"
+            type="button"
+        >
+            Следующий вопрос →
+        </button>
+
+    </section>
+
+
+    <!-- 3. AUDIO QUIZ -->
+    <section class="quiz-section" id="audioQuiz">
+
+        <p class="subtitle">AUDIO QUIZ</p>
+
+        <h2>Угадай термин на слух</h2>
+
+        <p>Прослушай произношение и выбери правильный термин.</p>
+
+        <div class="audio-panel">
+
+            <div class="audio-icon">🎧</div>
+
+            <button id="playAudio" type="button">
+                ▶ Прослушать термин
+            </button>
+
+            <select id="audioLanguage" class="audio-language">
+                <option value="kk">Қазақша</option>
+                <option value="ru">Русский</option>
+                <option value="en">English</option>
+            </select>
+
+        </div>
+
+        <div class="quiz-options" id="audioOptions">
+        </div>
+
+        <p class="quiz-feedback" id="audioFeedback"></p>
+
+        <button
+            class="quiz-next"
+            id="audioNext"
+            type="button"
+        >
+            Следующий вопрос →
+        </button>
+
+    </section>
+
+
+    <!-- 4. TRILINGUAL MATCH -->
+    <section class="quiz-section" id="trilingualMatch">
+
+        <p class="subtitle">TRILINGUAL MATCH</p>
+
+        <h2>Сопоставь три языка</h2>
+
+        <p>
+            Выбери соответствующие термины на казахском,
+            русском и английском языках.
+        </p>
+
+        <div class="match-score" id="matchScore">
+            Баллы: 0
+        </div>
+
+        <div class="match-columns">
+
+            <div class="match-column">
+                <h3>Қазақша</h3>
+                <div class="match-list" id="matchKK"></div>
+            </div>
+
+            <div class="match-column">
+                <h3>Русский</h3>
+                <div class="match-list" id="matchRU"></div>
+            </div>
+
+            <div class="match-column">
+                <h3>English</h3>
+                <div class="match-list" id="matchEN"></div>
+            </div>
+
+        </div>
+
+        <p class="quiz-feedback" id="matchFeedback"></p>
+
+        <button
+            class="quiz-next"
+            id="newMatch"
+            type="button"
+        >
+            Новое задание
+        </button>
+
+    </section>
+
+
+    <!-- СЛОВАРЬ -->
+    <section class="dictionary" id="dictionary">
+
+        <h2>Географический словарь</h2>
+
+        <p>Изучай профессиональные термины на трёх языках.</p>
+
+        <input
+            type="text"
+            id="searchInput"
+            placeholder="Поиск терминов..."
+        >
+
+        <select id="categoryFilter">
+            <option value="all">Все категории</option>
+            <option value="physical">Физическая география</option>
+            <option value="processes">Географические процессы</option>
+            <option value="tourism">Туризм</option>
+            <option value="recreation">Рекреация и охрана природы</option>
+        </select>
+
+        <div id="termsList"></div>
+
+    </section>
+
+
+    <!-- О ПРОЕКТЕ -->
+    <section class="about" id="about">
+
+        <h2>TERMINOLOGY 360</h2>
+
+        <p data-i18n="aboutDescription">
+            Изучение профессиональной терминологии
+            в области географии и туризма.
+        </p>
+
+        <p>Қазақша · Русский · English</p>
+
+    </section>
+
+</main>
+
+<footer>
+    TERMINOLOGY 360 © 2026
+</footer>
+
+<script src="terms.js"></script>
+<script src="script.js"></script>
+
+</body>
+</html>
